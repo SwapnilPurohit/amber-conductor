@@ -1,0 +1,151 @@
+{
+  "job_id": "job-alpha-switchgear",
+  "goal": "Evaluate switchgear vendor bids against the Project Alpha specification ($450,000 max budget, 2027-03-15 deadline), detect any compliance or schedule conflicts, and issue PO to the compliant winner.",
+  "status": "AWAITING_APPROVAL",
+  "plan": [
+    {
+      "tool": "bid_leveler",
+      "reason": "Extract pricing, exclusions, and all-in landed cost from the vendor bid PDFs for switchgear.",
+      "args": {
+        "max_budget": 450000,
+        "required_delivery_date": "2027-03-15",
+        "data_dir": "data",
+        "bids_dir": "data\\bids",
+        "spec_path": "data\\project_spec.txt"
+      }
+    },
+    {
+      "tool": "spec_checker",
+      "reason": "Check vendor bid PDFs against project_spec.pdf for technical and code compliance.",
+      "args": {
+        "max_budget": 450000,
+        "required_delivery_date": "2027-03-15",
+        "data_dir": "data",
+        "bids_dir": "data\\bids",
+        "spec_path": "data\\project_spec.txt"
+      }
+    },
+    {
+      "tool": "schedule_risk_bids",
+      "reason": "Check vendor bid lead times and delivery dates against the required deadline of 2027-03-15.",
+      "args": {
+        "max_budget": 450000,
+        "required_delivery_date": "2027-03-15",
+        "data_dir": "data",
+        "bids_dir": "data\\bids",
+        "spec_path": "data\\project_spec.txt"
+      }
+    },
+    {
+      "tool": "propose_vendor_action",
+      "reason": "Propose issuing the Purchase Order (ISSUE_PO) to the compliant winning vendor, gated by human approval.",
+      "args": {
+        "max_budget": 450000,
+        "required_delivery_date": "2027-03-15",
+        "data_dir": "data",
+        "bids_dir": "data\\bids",
+        "spec_path": "data\\project_spec.txt"
+      }
+    },
+    {
+      "tool": "synthesize_report",
+      "reason": "Produce the final cited procurement report summarizing the bid evaluation, compliance, schedule risks, and PO proposal.",
+      "args": {
+        "max_budget": 450000,
+        "required_delivery_date": "2027-03-15",
+        "data_dir": "data",
+        "bids_dir": "data\\bids",
+        "spec_path": "data\\project_spec.txt"
+      }
+    }
+  ],
+  "current_step": 4,
+  "conflicts": [
+    {
+      "agents": [
+        "bid_leveler",
+        "spec_checker"
+      ],
+      "issue": "Cheapest headline vendor 'Meridian Electrical Supply Co.' ($396,000) is NON_COMPLIANT with mandatory specifications (Vendor quotes a NEMA 1 indoor enclosure only instead of the specified NEMA 3R outdoor weatherproof enclosure.; Vendor explicitly excludes seismic design category D structural bracing and PE seismic certification.). Award blocked.",
+      "severity": "HIGH",
+      "citations": [
+        {
+          "source": "vendor_b_meridian.pdf",
+          "location": "Page 1",
+          "quote": "Base Switchgear Package Price: $396,000 USD [1][2][3]"
+        },
+        {
+          "source": "vendor_b_meridian.pdf",
+          "location": "Page 1",
+          "quote": "Quoted Lead Time: 22 weeks ARO (Estimated Ship Date: 2027-02-15 assuming 2026-09-14 PO release)."
+        },
+        {
+          "source": "vendor_b_meridian.pdf",
+          "location": "Page 2, Footnote 3",
+          "quote": "Footnote 3: Base price of $396,000 EXPLICITLY EXCLUDES Freight (+$18,500 dedicated flatbed freight adder, quoted FOB Factory Dock)"
+        },
+        {
+          "source": "vendor_b_meridian.pdf",
+          "location": "Page 2, Footnote 3",
+          "quote": "EXPLICITLY EXCLUDES Seismic Design Category D structural bracing and PE seismic certification (available only via post-award change order at additional cost)"
+        },
+        {
+          "source": "vendor_b_meridian.pdf",
+          "location": "Page 2, Footnote 3",
+          "quote": "quotes a NEMA 1 indoor enclosure ONLY instead of the specified NEMA 3R outdoor weatherproof enclosure."
+        }
+      ]
+    },
+    {
+      "agents": [
+        "bid_leveler",
+        "schedule_risk_bids"
+      ],
+      "issue": "Vendor 'Summit Switchgear Systems Inc.' fails schedule deadline (46.0 weeks ARO, projected 2027-08-02 vs required 2027-03-15). Award blocked.",
+      "severity": "HIGH",
+      "citations": [
+        {
+          "source": "vendor_c_summit.pdf",
+          "location": "Page 1",
+          "quote": "TOTAL ALL-IN QUOTED PRICE: $429,000 USD"
+        },
+        {
+          "source": "vendor_c_summit.pdf",
+          "location": "Page 2",
+          "quote": "Current Factory Production Lead Time: 46 weeks ARO due to breaker frame and copper bus bar allocation constraints."
+        },
+        {
+          "source": "vendor_c_summit.pdf",
+          "location": "Page 2",
+          "quote": "Projected Site Delivery Date: 2027-08-02 (assuming 2026-09-14 PO award)."
+        },
+        {
+          "source": "vendor_c_summit.pdf",
+          "location": "Page 1",
+          "quote": "Quote Date: 2026-09-14 | Validity: 30 Days"
+        }
+      ]
+    }
+  ],
+  "pending_actions": [
+    {
+      "action_id": "act-8f5005c4b89c",
+      "idempotency_key": "8f5005c4b89c5a27333c99c3f70be18ef999d9eb4d3e9a4ed6495edd4ded5ac5",
+      "action_type": "ISSUE_PO",
+      "target": "Apex Power Equipment LLC",
+      "payload": {
+        "all_in_landed_cost_usd": 438000.0,
+        "equipment_model": "Eaton Magnum DS Rear-Access Arc-Resistant 480V 3000A Switchgear",
+        "lead_time_weeks": 24,
+        "projected_delivery_date": "2027-03-01",
+        "quote_id": "APEX-2026-8841",
+        "vendor": "Apex Power Equipment LLC"
+      },
+      "reason": "Issue PO / Award Notification to Apex Power Equipment LLC for Eaton Magnum DS Rear-Access Arc-Resistant 480V 3000A Switchgear at $438,000.00 all-in (compliant with all technical specs and schedule deadline).",
+      "status": "PENDING"
+    }
+  ],
+  "final_report": null,
+  "total_cost_usd": 0.0119767,
+  "total_latency_ms": 36286
+}

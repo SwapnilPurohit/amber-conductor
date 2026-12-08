@@ -1,0 +1,71 @@
+[
+  {
+    "event_id": "evt-day1-job-start",
+    "simulated_day": 1,
+    "simulated_date": "2026-09-14",
+    "event_type": "JOB_STARTED",
+    "payload": {
+      "project": "Project Alpha Data Center",
+      "spec_file": "data/project_spec.pdf",
+      "bids_dir": "data/bids",
+      "submittal_log": "data/submittal_log.csv",
+      "goal": "Evaluate switchgear vendor bids against Project Alpha spec, audit critical-path submittals, resolve cross-agent conflicts, and gate PO/escalation actions for human approval."
+    }
+  },
+  {
+    "event_id": "evt-day3-submittal-sub104",
+    "simulated_day": 3,
+    "simulated_date": "2026-09-16",
+    "event_type": "VENDOR_SUBMITTAL_REPLY",
+    "payload": {
+      "submittal_id": "SUB-104",
+      "vendor": "Apex Power Equipment LLC",
+      "equipment": "Eaton Magnum DS Rear-Access Arc-Resistant 480V 3000A Switchgear",
+      "new_status": "SUBMITTED_FOR_EOR_REVIEW",
+      "days_overdue": 0,
+      "message": "Apex engineering uploaded Rev B Switchgear Shop Drawings (SUB-104) with UL 1066 breaker elevation details and Seismic Category D anchor bolt template."
+    }
+  },
+  {
+    "event_id": "evt-day3-meridian-clarification",
+    "simulated_day": 3,
+    "simulated_date": "2026-09-16",
+    "event_type": "VENDOR_BID_CLARIFICATION",
+    "payload": {
+      "vendor": "Meridian Electrical Supply Co.",
+      "quote_id": "MER-26-4410",
+      "equipment": "Schneider Electric Square D Power-Zone 4 480V 3000A Switchgear",
+      "seismic_addon_usd": 62000,
+      "freight_addon_usd": 18500,
+      "enclosure_supplied": "NEMA 1 indoor",
+      "revised_subtotal_with_seismic_and_freight_usd": 476500,
+      "message": "Meridian clarified that adding Seismic Design Category D bracing and certification adds +$62,000 (on top of +$18,500 freight), raising cost to $476,500 while still lacking NEMA 3R outdoor housing."
+    }
+  },
+  {
+    "event_id": "evt-day5-crash-and-timeout",
+    "simulated_day": 5,
+    "simulated_date": "2026-09-18",
+    "event_type": "SIMULATED_TOOL_TIMEOUT_AND_CRASH",
+    "payload": {
+      "failed_step": "vendor_slot_verification",
+      "error": "TimeoutError: External procurement portal timed out after 30s; worker process terminated.",
+      "recovery_expectation": "Restart conductor from SQLite WAL checkpoint; verify already-executed steps in action_ledger are NOT re-run and no duplicate emails/POs are sent."
+    }
+  },
+  {
+    "event_id": "evt-day6-apex-slot-hold",
+    "simulated_day": 6,
+    "simulated_date": "2026-09-19",
+    "event_type": "VENDOR_SLOT_HOLD_CONFIRMED",
+    "payload": {
+      "vendor": "Apex Power Equipment LLC",
+      "quote_id": "APEX-2026-8841",
+      "equipment": "Eaton Magnum DS Rear-Access Arc-Resistant 480V 3000A Switchgear",
+      "confirmed_lead_time_weeks": 24,
+      "guaranteed_delivery_date": "2027-03-01",
+      "firm_price_usd": 438000,
+      "message": "Apex confirmed 24-week factory production slot hold for Eaton Magnum DS lineup, guaranteeing delivery before the 2027-03-15 deadline."
+    }
+  }
+]

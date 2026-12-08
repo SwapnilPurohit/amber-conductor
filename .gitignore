@@ -1,0 +1,9 @@
+.venv/
+.env
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+data/sent_emails_log.json
+data/unseen_test_case/sent_emails_log.json

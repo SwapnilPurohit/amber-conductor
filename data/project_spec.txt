@@ -1,0 +1,36 @@
+PROJECT ALPHA DATA CENTER - ELECTRICAL PROCUREMENT SPECIFICATION
+Document ID: SPEC-262300-ALPHA-REV3
+Issue / Baseline Award Date: 2026-09-14
+CSI MasterFormat Section: 26 23 00 - Low-Voltage Switchgear
+
+1. EQUIPMENT SCOPE & TECHNICAL REQUIREMENTS
+- Equipment Type: Low-Voltage Drawout Metal-Enclosed Power Switchgear
+- Applicable Standards: UL 1066 (Low-Voltage AC & DC Power Circuit Breakers),
+  UL 1558 (Metal-Enclosed Low-Voltage Power Circuit Breaker Switchgear),
+  ANSI/IEEE C37.20.1, IEEE C37.20.7 (Arc-Resistant preferred where noted)
+- Electrical Rating: 480Y/277V, 3-Phase, 4-Wire, 60 Hz
+- Continuous Main Bus & Main Breaker Rating: 3000A (100% rated drawout main)
+- Short-Circuit Withstand / Interrupting Rating: Minimum 65 kAIC at 480V
+- Metering & Protection: Microprocessor LSI/LSIG trip units with Modbus TCP /
+  DNP3 telemetry interface for DCIM integration
+
+2. ENCLOSURE & ENVIRONMENTAL REQUIREMENTS
+- Enclosure Rating: NEMA 3R Outdoor Weatherproof Enclosure (walk-in or aisle-less
+  outdoor weatherproof construction with anti-condensation space heaters)
+- Indoor NEMA 1 or NEMA 12 enclosures are NOT acceptable unless upgraded to a
+  factory-assembled NEMA 3R outdoor enclosure within budget and schedule.
+
+3. SEISMIC & STRUCTURAL COMPLIANCE
+- Seismic Qualification: Seismic Design Category D (IBC 2024 / ASCE 7-22)
+- Vendor must provide PE-stamped seismic anchorage calculations, seismic
+  bracing hardware, and shake-table / OSHPD or IBC Special Seismic Certification.
+
+4. COMMERCIAL, FREIGHT & SCHEDULE CONSTRAINTS
+- Maximum All-In Budget: $450,000 USD (firm fixed price)
+- Commercial Scope Requirement: Must include equipment, NEMA 3R outdoor enclosure,
+  Seismic Design Category D bracing & certification, factory witness testing,
+  and dedicated freight FOB Jobsite (Project Alpha Site, Mesa, AZ).
+- PO Award / Baseline Date: 2026-09-14
+- Required Delivery Date (On-Site): On or before 2027-03-15 (maximum 26 weeks ARO)
+- Submittal Requirement: Approval shop drawings due within 2 weeks of kickoff;
+  critical-path submittals overdue by >7 days require immediate escalation.
